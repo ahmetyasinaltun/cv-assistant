@@ -1,10 +1,12 @@
-# Analysis use cases: create and run an analysis in the background, read results, generate interview questions.
+# Analysis use cases: create and run an analysis in the background, read results, delete one, generate interview
+# questions.
 
 import logging
 from collections.abc import Callable
 from uuid import UUID
 
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.ai.pipeline import AnalysisInput, AnalysisPipeline
 from app.ai.providers.base import AIProvider
@@ -13,6 +15,7 @@ from app.db.base import utc_now
 from app.models.analysis import Analysis, AnalysisStatus
 from app.models.user import User
 from app.repositories.analysis_repository import AnalysisRepository
+from app.repositories.document_repository import JobDescriptionRepository
 from app.schemas.analysis import (
     AnalysisDetailResponse,
     AnalysisResult,
@@ -89,7 +92,7 @@ class AnalysisService:
         analysis.completed_at = utc_now()
         analysis.error_code = None
         analysis.error_message = None
-        self.analyses.save(analysis)
+        self._save_unless_deleted(analysis_id, analysis)
 
     def get(self, analysis_id: UUID, user_id: UUID) -> Analysis:
         analysis = self.analyses.get_for_user(analysis_id, user_id)
@@ -99,6 +102,19 @@ class AnalysisService:
 
     def list_for_user(self, user_id: UUID) -> list[Analysis]:
         return self.analyses.list_for_user(user_id)
+
+    def delete(self, analysis_id: UUID, user_id: UUID) -> None:
+        """Delete one analysis, in any state, and its posting when no other analysis uses it.
+
+        The posting is only ever reached through its analyses, so keeping it would leave text the user can no
+        longer see or remove. The saved CV stays, and a CV written for the posting keeps its content (the
+        database clears its link to the analysis). A run still in progress notices and stops quietly.
+        """
+        analysis = self.get(analysis_id, user_id)
+        job = analysis.job_description
+        self.analyses.delete(analysis)
+        if self.analyses.count_for_job(job.id) == 0:
+            JobDescriptionRepository(self.db).delete(job)
 
     def generate_interview_questions(
         self, analysis_id: UUID, user_id: UUID
@@ -119,11 +135,20 @@ class AnalysisService:
         return questions
 
     def _mark_failed(self, analysis: Analysis, code: str, message: str) -> None:
+        analysis_id = analysis.id
         analysis.status = AnalysisStatus.FAILED
         analysis.error_code = code
         analysis.error_message = message
         analysis.completed_at = utc_now()
-        self.analyses.save(analysis)
+        self._save_unless_deleted(analysis_id, analysis)
+
+    def _save_unless_deleted(self, analysis_id: UUID, analysis: Analysis) -> None:
+        """Stores the outcome of a run; the user may have deleted the analysis while the pipeline was working."""
+        try:
+            self.analyses.save(analysis)
+        except StaleDataError:
+            self.db.rollback()
+            logger.info("Analysis %s was deleted while it ran; its outcome is dropped", analysis_id)
 
 
 def run_analysis_in_background(

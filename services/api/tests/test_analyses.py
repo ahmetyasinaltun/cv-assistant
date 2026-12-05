@@ -191,3 +191,79 @@ def test_analysis_without_a_language_uses_the_account_preference(client, auth_he
     )
     assert implicit.json()["output_language"] == "tr"
     assert explicit.json()["output_language"] == "en"
+
+
+def _start_analysis(client, headers, resume_id: str, job_id: str) -> str:
+    response = client.post(
+        "/analyses", json={"resume_id": resume_id, "job_description_id": job_id}, headers=headers
+    )
+    assert response.status_code == 202, response.text
+    return response.json()["id"]
+
+
+def test_deleting_an_analysis_removes_its_posting_and_keeps_the_cv(client, auth_headers):
+    resume_id, job_id = _create_documents(client, auth_headers)
+    analysis_id = _start_analysis(client, auth_headers, resume_id, job_id)
+
+    response = client.delete(f"/analyses/{analysis_id}", headers=auth_headers)
+
+    assert response.status_code == 204
+    assert client.get(f"/analyses/{analysis_id}", headers=auth_headers).status_code == 404
+    assert client.get("/analyses", headers=auth_headers).json() == []
+    assert client.get(f"/job-descriptions/{job_id}", headers=auth_headers).status_code == 404
+    assert client.get(f"/resumes/{resume_id}", headers=auth_headers).status_code == 200
+
+
+def test_a_posting_used_by_another_analysis_is_kept(client, auth_headers):
+    resume_id, job_id = _create_documents(client, auth_headers)
+    first = _start_analysis(client, auth_headers, resume_id, job_id)
+    second = _start_analysis(client, auth_headers, resume_id, job_id)
+
+    client.delete(f"/analyses/{first}", headers=auth_headers)
+    assert client.get(f"/job-descriptions/{job_id}", headers=auth_headers).status_code == 200
+    assert client.get(f"/analyses/{second}", headers=auth_headers).status_code == 200
+
+    client.delete(f"/analyses/{second}", headers=auth_headers)
+    assert client.get(f"/job-descriptions/{job_id}", headers=auth_headers).status_code == 404
+
+
+def test_a_cv_written_for_the_posting_outlives_its_analysis(client, auth_headers):
+    resume_id, job_id = _create_documents(client, auth_headers)
+    analysis_id = _start_analysis(client, auth_headers, resume_id, job_id)
+    document = client.post(
+        f"/analyses/{analysis_id}/tailored-cv", json={}, headers=auth_headers
+    ).json()
+
+    client.delete(f"/analyses/{analysis_id}", headers=auth_headers)
+
+    kept = client.get(f"/cv-documents/{document['id']}", headers=auth_headers)
+    assert kept.status_code == 200
+    assert kept.json()["analysis_id"] is None
+    assert kept.json()["content"] == document["content"]
+
+
+def test_an_analysis_deleted_while_it_runs_is_dropped_quietly(
+    client, auth_headers, engine, monkeypatch
+):
+    from sqlalchemy import delete
+    from sqlalchemy.orm import Session
+
+    from app.ai import pipeline as pipeline_module
+    from app.models.analysis import Analysis
+
+    original_run = pipeline_module.AnalysisPipeline.run
+
+    def run_then_lose_the_row(self, analysis_input):
+        # The user deletes the analysis from another request while the model calls are still running.
+        with Session(engine) as other_request:
+            other_request.execute(delete(Analysis))
+            other_request.commit()
+        return original_run(self, analysis_input)
+
+    monkeypatch.setattr(pipeline_module.AnalysisPipeline, "run", run_then_lose_the_row)
+    resume_id, job_id = _create_documents(client, auth_headers)
+
+    # TestClient runs the background task before returning and re-raises its errors, so a crash would fail here.
+    _start_analysis(client, auth_headers, resume_id, job_id)
+
+    assert client.get("/analyses", headers=auth_headers).json() == []

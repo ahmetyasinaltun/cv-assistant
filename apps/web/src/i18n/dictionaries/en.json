@@ -380,7 +380,15 @@
       "body": "Add your CV and a job posting to see which requirements your CV supports and what to change before you apply.",
       "tryPrompt": "No posting at hand?",
       "tryLink": "Try it with the sample CV and posting"
-    }
+    },
+    "delete": "Delete",
+    "deleteLabel": "Delete the “{title}” analysis",
+    "deleteQuestion": "Delete the “{title}” analysis? This cannot be undone.",
+    "deleteKeeps": "Your saved CV and any CV written for this posting stay.",
+    "deleteAction": "Delete analysis",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "deleteFailed": "The analysis could not be deleted. Try again."
   },
   "newAnalysis": {
     "title": "New analysis",

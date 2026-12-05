@@ -98,17 +98,19 @@
 /* Analyses list row: two lines on phones, four aligned columns from tablet width. */
 .history-row {
   display: grid;
-  gap: 2px 16px;
+  gap: 4px 16px;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "posting date" "resume outcome";
+  grid-template-areas: "posting posting" "resume outcome" "date actions";
 }
 
-@media (min-width: 768px) {
+/* One line per analysis only from 1024px: narrower, five columns squeeze the posting and the CV name.
+   The actions column has a fixed width, so the column heads, which have no action, line up with the rows. */
+@media (min-width: 1024px) {
   .history-row {
     gap: 0 24px;
     align-items: baseline;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 12rem 10rem;
-    grid-template-areas: "posting resume outcome date";
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 12rem 10rem 4.5rem;
+    grid-template-areas: "posting resume outcome date actions";
   }
 }
 

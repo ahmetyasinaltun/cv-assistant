@@ -380,7 +380,15 @@
       "body": "CV’ni ve bir iş ilanını ekle; CV’nin hangi gereksinimleri karşıladığını ve başvurmadan önce neyi değiştirmen gerektiğini gör.",
       "tryPrompt": "Elinde bir ilan yok mu?",
       "tryLink": "Örnek CV ve ilanla dene"
-    }
+    },
+    "delete": "Sil",
+    "deleteLabel": "«{title}» analizini sil",
+    "deleteQuestion": "«{title}» analizi silinsin mi? Bu geri alınamaz.",
+    "deleteKeeps": "Kayıtlı CV'n ve bu ilan için yazılmış CV'ler silinmez.",
+    "deleteAction": "Analizi sil",
+    "deleting": "Siliniyor…",
+    "cancel": "Vazgeç",
+    "deleteFailed": "Analiz silinemedi. Tekrar dene."
   },
   "newAnalysis": {
     "title": "Yeni analiz",

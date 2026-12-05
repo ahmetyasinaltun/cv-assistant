@@ -36,6 +36,7 @@ ROUTES = [
     ("GET", "/job-descriptions/{job}", None),
     ("DELETE", "/job-descriptions/{job}", None),
     ("GET", "/analyses/{analysis}", None),
+    ("DELETE", "/analyses/{analysis}", None),
     ("POST", "/analyses/{analysis}/interview-questions", None),
     ("POST", "/analyses/{analysis}/tailored-cv", {"mode": "flexible"}),
     ("POST", "/resumes/{resume}/cv-documents", {}),

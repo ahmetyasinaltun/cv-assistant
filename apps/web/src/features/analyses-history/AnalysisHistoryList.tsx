@@ -1,11 +1,11 @@
-// The analyses list: one card of rows, each a link to its result, newest first, with the outcome at a glance.
-
-import Link from "next/link";
+// The analyses list: one card of rows, each opening its result, newest first, with the outcome at a glance and a
+// way to delete it.
 
 import { StatusMark } from "@/components/StatusMark";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { AnalysisSummary, FitLevel, MatchStatus } from "@/lib/api/types";
 
+import { AnalysisHistoryRow } from "./AnalysisHistoryRow";
 import { rowOutcome } from "./history-model";
 
 // A fit level borrows the icon of the status it is closest to, as on the result page.
@@ -59,7 +59,7 @@ export function AnalysisHistorySkeleton() {
           <span className="h-3.5 w-3/5 rounded bg-desk-deep [grid-area:posting]" />
           <span className="h-3 w-2/5 rounded bg-desk-deep [grid-area:resume]" />
           <span className="h-3 w-24 rounded bg-desk-deep [grid-area:outcome]" />
-          <span className="h-3 w-20 justify-self-end rounded bg-desk-deep [grid-area:date]" />
+          <span className="h-3 w-20 rounded bg-desk-deep [grid-area:date] lg:justify-self-end" />
         </div>
       ))}
     </div>
@@ -73,7 +73,7 @@ export function AnalysisHistoryList({ analyses, locale, labels, fitLabels }: Ana
   return (
     <div className={cardClass}>
       {/* Column heads help scanning on wide screens; each row's text already reads on its own. */}
-      <div aria-hidden="true" className="hidden border-b border-rule bg-desk/60 md:block">
+      <div aria-hidden="true" className="hidden border-b border-rule bg-desk/60 lg:block">
         <div className="history-row px-6 py-3 text-[13px] font-semibold text-mute">
           <span className="[grid-area:posting]">{labels.columns.posting}</span>
           <span className="[grid-area:resume]">{labels.columns.resume}</span>
@@ -83,27 +83,21 @@ export function AnalysisHistoryList({ analyses, locale, labels, fitLabels }: Ana
       </div>
       <ol>
         {analyses.map((analysis) => (
-          <li key={analysis.id} className="border-b border-rule last:border-b-0">
-            <Link
-              href={`/${locale}/analyses/${analysis.id}`}
-              className="history-row px-5 py-4 transition-colors duration-150 hover:bg-desk active:bg-desk-deep sm:px-6"
-            >
-              <span className="min-w-0 text-[16px] [grid-area:posting]">
-                <span className="font-semibold text-ink">{analysis.job_title}</span>
-                {analysis.company && <span className="text-mute"> · {analysis.company}</span>}
-              </span>
-              <span className="min-w-0 truncate text-[14px] text-ink-soft [grid-area:resume]">
-                <span className="sr-only">{labels.columns.resume}: </span>
-                {analysis.resume_title}
-              </span>
-              <span className="justify-self-end [grid-area:outcome] md:justify-self-start">
-                <Outcome analysis={analysis} labels={labels} fitLabels={fitLabels} />
-              </span>
-              <time dateTime={analysis.created_at} className="text-right text-[14px] text-mute [grid-area:date]">
-                {dateFormat.format(new Date(analysis.created_at))}
-              </time>
-            </Link>
-          </li>
+          <AnalysisHistoryRow
+            key={analysis.id}
+            row={{
+              id: analysis.id,
+              href: `/${locale}/analyses/${analysis.id}`,
+              title: analysis.job_title,
+              company: analysis.company,
+              resumeTitle: analysis.resume_title,
+              createdAt: analysis.created_at,
+              dateLabel: dateFormat.format(new Date(analysis.created_at)),
+            }}
+            outcome={<Outcome analysis={analysis} labels={labels} fitLabels={fitLabels} />}
+            locale={locale}
+            labels={labels}
+          />
         ))}
       </ol>
     </div>

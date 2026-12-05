@@ -2,7 +2,7 @@
 
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.models.analysis import Analysis
@@ -33,6 +33,18 @@ class AnalysisRepository:
             Analysis.id == analysis_id, Analysis.user_id == user_id
         )
         return self.db.scalar(stmt)
+
+    def delete(self, analysis: Analysis) -> None:
+        self.db.delete(analysis)
+        self.db.commit()
+
+    def count_for_job(self, job_description_id: UUID) -> int:
+        stmt = (
+            select(func.count())
+            .select_from(Analysis)
+            .where(Analysis.job_description_id == job_description_id)
+        )
+        return self.db.scalar(stmt) or 0
 
     def list_for_user(self, user_id: UUID) -> list[Analysis]:
         stmt = (

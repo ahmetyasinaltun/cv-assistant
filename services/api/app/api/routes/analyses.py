@@ -1,4 +1,5 @@
-# HTTP routes for creating analyses (run in the background), polling results and generating interview questions.
+# HTTP routes for creating analyses (run in the background), polling results, deleting one and generating interview
+# questions.
 
 from typing import Annotated
 from uuid import UUID
@@ -68,6 +69,13 @@ def get_analysis(
     analysis_id: UUID, current_user: CurrentUser, db: DbSession, provider: Provider
 ) -> AnalysisDetailResponse:
     return to_detail_response(AnalysisService(db, provider).get(analysis_id, current_user.id))
+
+
+@router.delete("/{analysis_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_analysis(
+    analysis_id: UUID, current_user: CurrentUser, db: DbSession, provider: Provider
+) -> None:
+    AnalysisService(db, provider).delete(analysis_id, current_user.id)
 
 
 @router.post("/{analysis_id}/interview-questions", response_model=list[InterviewQuestion])

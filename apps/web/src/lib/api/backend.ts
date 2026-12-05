@@ -100,6 +100,11 @@ export function listAnalyses() {
   return authed<AnalysisSummary[]>("/analyses");
 }
 
+/** Also removes the analysis's posting when no other analysis uses it; the saved CV stays. */
+export function deleteAnalysis(analysisId: string) {
+  return authed<void>(`/analyses/${segment(analysisId)}`, { method: "DELETE" });
+}
+
 export function getAnalysis(analysisId: string) {
   return authed<AnalysisDetail>(`/analyses/${segment(analysisId)}`);
 }
