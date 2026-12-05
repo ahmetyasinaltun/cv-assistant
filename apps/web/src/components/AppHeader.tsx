@@ -36,26 +36,27 @@ function BrandMark() {
 export function AppHeader({ locale, labels }: AppHeaderProps) {
   return (
     <header className="border-b border-rule bg-paper print:hidden">
-      {/* Phones: brand and a menu button in one row; the menu opens the rest under the bar. */}
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-3 px-4 sm:flex-nowrap sm:gap-x-2 sm:px-8 md:gap-x-3">
+      {/* Below 768px: brand and a menu button in one row; the menu opens the rest under the bar. The Turkish tool
+          names, the account name and sign-out do not fit side by side any narrower. */}
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-3 px-4 sm:px-8 md:flex-nowrap">
         <Link
           href={`/${locale}`}
           translate="no"
-          className="order-1 flex h-14 shrink-0 items-center gap-2.5 text-[17px] font-bold tracking-[-0.01em] text-ink sm:h-16"
+          className="order-1 flex h-14 shrink-0 items-center gap-2.5 text-[17px] font-bold tracking-[-0.01em] text-ink md:h-16"
         >
           <BrandMark />
           {labels.product}
         </Link>
         <BarMenu label={labels.menu}>
-          <Suspense fallback={<div className="h-10 sm:order-2 sm:ml-2 sm:h-16 md:ml-4" />}>
+          <Suspense fallback={<div className="h-10 md:order-2 md:ml-4 md:h-16" />}>
             <SessionNav locale={locale} labels={labels} />
           </Suspense>
-          <div className="-mx-3 flex items-center sm:order-3 sm:mx-0 sm:ml-auto">
+          <div className="-mx-3 flex items-center md:order-3 md:mx-0 md:ml-auto">
             <Suspense fallback={null}>
               <AccountControls locale={locale} labels={labels} />
             </Suspense>
           </div>
-          <div className="sm:order-4">
+          <div className="md:order-4">
             {/* The switch keeps the current path, which dynamic routes only know at request time. */}
             <Suspense fallback={<LocaleSwitchPlaceholder locale={locale} />}>
               <LocaleSwitch locale={locale} label={labels.language} />

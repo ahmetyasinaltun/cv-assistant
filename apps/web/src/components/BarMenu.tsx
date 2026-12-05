@@ -1,7 +1,7 @@
 "use client";
 
 // Phone menu of the top bar: one button opens the navigation, account and language under the bar.
-// From 640px the same children sit in the bar itself (the panel becomes `display: contents`) and the button is hidden.
+// From 768px the same children sit in the bar itself (the panel becomes `display: contents`) and the button is hidden.
 
 import { useId, useState, type ReactNode } from "react";
 
@@ -21,7 +21,7 @@ export function BarMenu({ label, children }: BarMenuProps) {
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen(!isOpen)}
-        className="order-2 ml-auto grid size-11 place-items-center rounded-lg text-ink transition-colors duration-150 hover:bg-desk sm:hidden"
+        className="order-2 ml-auto grid size-11 place-items-center rounded-lg text-ink transition-colors duration-150 hover:bg-desk md:hidden"
       >
         <span className="sr-only">{label}</span>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20">
@@ -39,7 +39,7 @@ export function BarMenu({ label, children }: BarMenuProps) {
         onClick={(event) => (event.target as Element).closest("a") && setIsOpen(false)}
         onSubmit={() => setIsOpen(false)}
         onKeyDown={(event) => event.key === "Escape" && setIsOpen(false)}
-        className={`${isOpen ? "flex" : "hidden"} order-3 w-full flex-col items-start gap-2 border-t border-rule py-3 sm:contents`}
+        className={`${isOpen ? "flex" : "hidden"} order-3 w-full flex-col items-start gap-2 border-t border-rule py-3 md:contents`}
       >
         {children}
       </div>

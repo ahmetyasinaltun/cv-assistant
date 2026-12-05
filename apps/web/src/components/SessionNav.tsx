@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { primaryButtonClass } from "@/components/button-styles";
 import { signOut } from "@/features/auth/actions";
 import { needsVerification } from "@/features/auth/verification-model";
 import type { Locale } from "@/i18n/config";
@@ -53,9 +54,14 @@ export async function AccountControls({ locale, labels }: SessionPartProps) {
 
   if (!user) {
     return (
-      <Link href={`/${locale}/sign-in`} className={barActionClass}>
-        {labels.signIn}
-      </Link>
+      <div className="flex items-center gap-2">
+        <Link href={`/${locale}/sign-in`} className={barActionClass}>
+          {labels.signIn}
+        </Link>
+        <Link href={`/${locale}/register`} className={primaryButtonClass}>
+          {labels.register}
+        </Link>
+      </div>
     );
   }
 

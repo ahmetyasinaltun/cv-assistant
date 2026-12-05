@@ -20,7 +20,7 @@
     "navLabel": "Main",
     "menu": "Menu",
     "nav": {
-      "analyses": "CV Analyzer",
+      "analyses": "CV Job Match",
       "sample": "Sample analysis",
       "cvs": "CV Maker"
     },
@@ -28,6 +28,7 @@
     "skipToContent": "Skip to content",
     "accountLabel": "Account",
     "signIn": "Sign in",
+    "register": "Start for free",
     "signOut": "Sign out",
     "verifyNotice": {
       "text": "Verify your email to start analyses and AI-written CVs.",
@@ -281,7 +282,7 @@
     },
     "submit": "Start analysis",
     "submitting": "Starting…",
-    "submitNote": "You can leave this page while it runs; the result is saved under CV Analyzer.",
+    "submitNote": "You can leave this page while it runs; the result is saved under CV Job Match.",
     "link": {
       "label": "Link to the posting",
       "placeholder": "https://www.linkedin.com/jobs/view/…",

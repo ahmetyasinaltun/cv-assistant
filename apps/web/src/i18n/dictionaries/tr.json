@@ -20,7 +20,7 @@
     "navLabel": "Ana menü",
     "menu": "Menü",
     "nav": {
-      "analyses": "CV Analizi",
+      "analyses": "CV–İlan Uyumu",
       "sample": "Örnek analiz",
       "cvs": "CV Oluşturucu"
     },
@@ -28,6 +28,7 @@
     "skipToContent": "İçeriğe geç",
     "accountLabel": "Hesap",
     "signIn": "Giriş yap",
+    "register": "Ücretsiz başla",
     "signOut": "Çıkış yap",
     "verifyNotice": {
       "text": "Analiz başlatmak ve yapay zekâya CV yazdırmak için e-postanı doğrula.",
@@ -281,7 +282,7 @@
     },
     "submit": "Analizi başlat",
     "submitting": "Başlatılıyor…",
-    "submitNote": "Analiz sürerken bu sayfadan ayrılabilirsin; sonuç CV Analizi bölümünde saklanır.",
+    "submitNote": "Analiz sürerken bu sayfadan ayrılabilirsin; sonuç CV–İlan Uyumu bölümünde saklanır.",
     "link": {
       "label": "İlanın bağlantısı",
       "placeholder": "https://www.linkedin.com/jobs/view/…",
