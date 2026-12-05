@@ -5,7 +5,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition, type ReactNode } from "react";
+import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 
 import { dangerButtonClass } from "@/components/button-styles";
 import { textActionClass } from "@/components/form/field-styles";
@@ -40,6 +40,7 @@ export function AnalysisHistoryRow({ row, outcome, locale, labels }: AnalysisHis
   const [failed, setFailed] = useState(false);
   const [isDeleting, startDelete] = useTransition();
   const deleteButton = useRef<HTMLButtonElement>(null);
+  const confirmationId = useId();
 
   function confirmDelete() {
     setFailed(false);
@@ -83,6 +84,7 @@ export function AnalysisHistoryRow({ row, outcome, locale, labels }: AnalysisHis
             type="button"
             aria-label={interpolate(labels.deleteLabel, { title: row.title })}
             aria-expanded={confirming}
+            aria-controls={confirming ? confirmationId : undefined}
             onClick={() => setConfirming(true)}
             className={textActionClass}
           >
@@ -93,6 +95,7 @@ export function AnalysisHistoryRow({ row, outcome, locale, labels }: AnalysisHis
 
       {confirming && (
         <div
+          id={confirmationId}
           role="group"
           aria-label={labels.deleteAction}
           className="reveal-in relative mx-5 mb-4 rounded-[10px] bg-marker-tint p-3 sm:mx-6"

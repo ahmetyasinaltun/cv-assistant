@@ -58,6 +58,11 @@ export function confirmEmail(code: string) {
   return authed<User>("/me/email-verification/confirm", { method: "POST", json: { code } });
 }
 
+/** Deletes the signed-in account and all its data; the API asks for the password again. */
+export function deleteAccount(password: string) {
+  return authed<void>("/me", { method: "DELETE", json: { password } });
+}
+
 export function updatePreferredLanguage(language: Language) {
   return authed<User>("/me", { method: "PATCH", json: { preferred_language: language } });
 }

@@ -13,7 +13,9 @@
       "newCv": "New CV",
       "cv": "CV",
       "tailorCv": "A CV for this posting",
-      "verifyEmail": "Verify your email"
+      "verifyEmail": "Verify your email",
+      "account": "Account",
+      "accountDeleted": "Account deleted"
     }
   },
   "shell": {
@@ -45,7 +47,7 @@
       "Does your CV fit this posting?",
       "See the evidence."
     ],
-    "lead": "It lists the posting's requirements one by one, shows which line of your CV covers each of them, and tells you what to fix before you apply.",
+    "lead": "It lists the posting’s requirements one by one, shows which line of your CV covers each of them, and tells you what to fix before you apply.",
     "start": "Start for free",
     "sampleLink": "Read a full sample report",
     "stepsLabel": "How it works",
@@ -67,7 +69,7 @@
       "label": "Sample",
       "context": "Backend Software Intern · fictional posting and CV",
       "hint": "Pick a requirement to see the evidence in the CV.",
-      "requirementsTitle": "The posting's requirements",
+      "requirementsTitle": "The posting’s requirements",
       "cvTitle": "Deniz Aydın — CV",
       "cvMeta": "5 lines from the CV, shortened",
       "requirements": [
@@ -93,7 +95,7 @@
           "evidence": [
             {
               "line": "intern-coverage",
-              "quote": "Raised the service's pytest coverage from 61% to 78%"
+              "quote": "Raised the service’s pytest coverage from 61% to 78%"
             },
             {
               "line": "inventory-compose",
@@ -137,7 +139,7 @@
             },
             {
               "id": "intern-coverage",
-              "text": "Raised the service's pytest coverage from 61% to 78% by testing edge cases in the pricing logic."
+              "text": "Raised the service’s pytest coverage from 61% to 78% by testing edge cases in the pricing logic."
             }
           ]
         },
@@ -146,7 +148,7 @@
           "lines": [
             {
               "id": "inventory-backend",
-              "text": "FastAPI backend with SQLAlchemy and PostgreSQL, React frontend for a small shop's stock and orders."
+              "text": "FastAPI backend with SQLAlchemy and PostgreSQL, React frontend for a small shop’s stock and orders."
             },
             {
               "id": "inventory-compose",
@@ -359,6 +361,37 @@
         "unavailable": "The service is not reachable right now. Try again in a minute.",
         "generic": "Something went wrong. Try again."
       }
+    }
+  },
+  "account": {
+    "title": "Account",
+    "meta": "Your account details, and deleting your account.",
+    "details": {
+      "title": "Account details",
+      "name": "Full name",
+      "email": "Email",
+      "verified": "Verified",
+      "notVerified": "Not verified",
+      "verifyLink": "Enter the code"
+    },
+    "delete": {
+      "title": "Delete your account",
+      "body": "Your account and everything linked to it are deleted for good: your saved CVs, postings, analyses and the documents in the CV Maker. This cannot be undone.",
+      "passwordLabel": "Your password, to confirm",
+      "submit": "Delete my account",
+      "submitting": "Deleting…",
+      "errors": {
+        "passwordMissing": "Enter your password to confirm.",
+        "wrongPassword": "That password is not correct.",
+        "tooManyAttempts": "Too many wrong attempts. Wait 15 minutes and try again.",
+        "unavailable": "The service cannot be reached right now. Try again in a minute.",
+        "generic": "The account could not be deleted. Try again."
+      }
+    },
+    "deleted": {
+      "title": "Your account is deleted",
+      "body": "Your account and all the data linked to it are deleted. You can create a new account at any time.",
+      "home": "Back to the home page"
     }
   },
   "history": {

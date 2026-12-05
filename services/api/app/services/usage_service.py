@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timedelta
 from enum import StrEnum
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -40,6 +40,17 @@ class UsageService:
     def __init__(self, db: Session, settings: Settings | None = None):
         self.db = db
         self.settings = settings or get_settings()
+
+    def detach_user(self, user_id: uuid.UUID) -> None:
+        """Keeps an account's events when the account is deleted, without the link to it.
+
+        The events hold no personal data (a one-way key of the network address, a kind and a time) and expire
+        after two days. Deleting them with the account would let anyone reset the daily limits, the service's
+        AI budget included, by deleting an account and registering again. The caller commits.
+        """
+        self.db.execute(
+            update(UsageEvent).where(UsageEvent.user_id == user_id).values(user_id=None)
+        )
 
     def check_ai_action(self, address_key: str | None) -> None:
         """Raises before an AI action when the service's daily budget or this address's share is used up."""

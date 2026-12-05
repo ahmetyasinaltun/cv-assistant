@@ -67,9 +67,16 @@ export async function AccountControls({ locale, labels }: SessionPartProps) {
 
   return (
     <div role="group" aria-label={labels.accountLabel} className="flex items-center gap-1">
-      <span translate="no" className="hidden max-w-[18ch] truncate text-[14px] text-mute md:inline">
-        {user.full_name}
-      </span>
+      {/* The name opens the account page; below 768px it sits in the menu panel. */}
+      <Link
+        href={`/${locale}/account`}
+        className="flex h-10 max-w-[18ch] items-center rounded-lg px-3 text-[14px] text-mute transition-colors duration-150 hover:bg-desk hover:text-ink"
+      >
+        <span className="sr-only">{labels.accountLabel}: </span>
+        <span translate="no" className="min-w-0 truncate">
+          {user.full_name}
+        </span>
+      </Link>
       <form action={signOut}>
         <input type="hidden" name="locale" value={locale} />
         <button type="submit" className={barActionClass}>

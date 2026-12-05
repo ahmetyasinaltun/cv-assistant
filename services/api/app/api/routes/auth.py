@@ -1,9 +1,10 @@
-# HTTP routes for registration, login, email verification and reading or updating the authenticated user profile.
+# HTTP routes for registration, login, email verification and reading, updating or deleting the signed-in account.
 
 from fastapi import APIRouter, status
 
 from app.api.deps import AddressKey, CurrentUser, DbSession, Sender
 from app.schemas.auth import (
+    AccountDeleteRequest,
     LoginRequest,
     RegisterRequest,
     TokenResponse,
@@ -41,6 +42,13 @@ def update_current_user(
     payload: UserPreferencesUpdate, current_user: CurrentUser, db: DbSession
 ) -> UserResponse:
     return UserResponse.model_validate(UserService(db).update_preferences(current_user, payload))
+
+
+@router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
+def delete_current_user(
+    payload: AccountDeleteRequest, current_user: CurrentUser, db: DbSession
+) -> None:
+    UserService(db).delete_account(current_user, payload.password)
 
 
 @router.post(

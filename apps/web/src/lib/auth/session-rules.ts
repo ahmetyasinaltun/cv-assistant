@@ -36,10 +36,12 @@ export function signInDestination(next: unknown, formLocale: Locale, accountLoca
   return pathForLocale(path, accountLocale);
 }
 
-/** Analyses (except the public sample), the CVs a user writes and email verification need an account. */
+/** Analyses (except the public sample), the CVs a user writes, the account page and email verification need an
+ * account. The page shown after deleting the account does not. */
 export function isPrivatePath(pathAfterLocale: string): boolean {
   return (
     pathAfterLocale === "/verify-email" ||
+    pathAfterLocale === "/account" ||
     pathAfterLocale === "/analyses" ||
     (pathAfterLocale.startsWith("/analyses/") && pathAfterLocale !== "/analyses/sample") ||
     pathAfterLocale === "/cvs" ||

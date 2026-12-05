@@ -21,6 +21,12 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class AccountDeleteRequest(BaseModel):
+    """Deleting the account asks for the password again, so a session left open elsewhere cannot do it."""
+
+    password: str = Field(min_length=1, max_length=128)
+
+
 class UserResponse(ORMModel):
     id: UUID
     email: EmailStr

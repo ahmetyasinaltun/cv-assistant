@@ -54,6 +54,11 @@ describe("isPrivatePath", () => {
     expect(isPrivatePath("/cvs/7f6c/pdf")).toBe(true);
     expect(isPrivatePath("/cvsx")).toBe(false);
   });
+
+  it("guards the account page but not the page shown after deleting the account", () => {
+    expect(isPrivatePath("/account")).toBe(true);
+    expect(isPrivatePath("/account/deleted")).toBe(false);
+  });
 });
 
 describe("signInDestination", () => {
