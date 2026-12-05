@@ -43,7 +43,9 @@ export function countByStatus(requirements: RequirementMatch[]): StatusCounts {
 }
 
 /** One bar segment per requirement, matched first, so the bar reads as the score's make-up. */
-export function scoreSegments(requirements: RequirementMatch[]): ScoreSegment[] {
+export function scoreSegments(
+  requirements: Pick<RequirementMatch, "id" | "text" | "status" | "importance">[],
+): ScoreSegment[] {
   return requirements
     .map((requirement) => ({
       id: requirement.id,

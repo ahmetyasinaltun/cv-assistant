@@ -3,6 +3,7 @@
     "title": "CV Assistant",
     "description": "See how your CV matches a job posting, with the evidence behind every judgement.",
     "titles": {
+      "home": "Compare your CV with a job posting",
       "signIn": "Sign in",
       "register": "Create an account",
       "analyses": "Analyses",
@@ -21,7 +22,6 @@
     "menu": "Menu",
     "nav": {
       "analyses": "CV Job Match",
-      "sample": "Sample analysis",
       "cvs": "CV Maker"
     },
     "language": "Language",
@@ -38,7 +38,161 @@
   "notFound": {
     "title": "This page does not exist yet",
     "body": "The link may be wrong, or this part of the app has not been built yet.",
-    "back": "Open the sample analysis"
+    "back": "Back to the home page"
+  },
+  "landing": {
+    "title": [
+      "Does your CV fit this posting?",
+      "See the evidence."
+    ],
+    "lead": "It lists the posting's requirements one by one, shows which line of your CV covers each of them, and tells you what to fix before you apply.",
+    "start": "Start for free",
+    "sampleLink": "Read a full sample report",
+    "stepsLabel": "How it works",
+    "steps": [
+      {
+        "title": "Add your CV",
+        "body": "PDF, Word or pasted text."
+      },
+      {
+        "title": "Add the posting",
+        "body": "Paste its text or enter its link."
+      },
+      {
+        "title": "Read the report",
+        "body": "Evidence per requirement, fixes and interview questions."
+      }
+    ],
+    "demo": {
+      "label": "Sample",
+      "context": "Backend Software Intern · fictional posting and CV",
+      "hint": "Pick a requirement to see the evidence in the CV.",
+      "requirementsTitle": "The posting's requirements",
+      "cvTitle": "Deniz Aydın — CV",
+      "cvMeta": "5 lines from the CV, shortened",
+      "requirements": [
+        {
+          "id": "rest-api",
+          "importance": "must_have",
+          "status": "matched",
+          "text": "Building REST APIs with Python",
+          "note": "Six endpoints built with Python and FastAPI during the internship cover this directly.",
+          "evidence": [
+            {
+              "line": "intern-endpoints",
+              "quote": "Built six REST endpoints for the order service with Python and FastAPI"
+            }
+          ]
+        },
+        {
+          "id": "testing",
+          "importance": "must_have",
+          "status": "matched",
+          "text": "Writing automated tests",
+          "note": "The CV states a measured rise in test coverage and tests running in CI.",
+          "evidence": [
+            {
+              "line": "intern-coverage",
+              "quote": "Raised the service's pytest coverage from 61% to 78%"
+            },
+            {
+              "line": "inventory-compose",
+              "quote": "CI runs the tests on every push"
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "importance": "must_have",
+          "status": "partial",
+          "text": "Deploying with containers and CI",
+          "note": "Docker Compose and CI are used, but nothing says the app was deployed to a server or the cloud.",
+          "evidence": [
+            {
+              "line": "inventory-compose",
+              "quote": "Containerised with Docker Compose so the whole app starts with one command"
+            }
+          ]
+        },
+        {
+          "id": "queue",
+          "importance": "nice_to_have",
+          "status": "missing",
+          "text": "Experience with a message queue (Kafka or RabbitMQ)",
+          "note": "No line in the CV mentions a message queue.",
+          "evidence": []
+        }
+      ],
+      "sections": [
+        {
+          "title": "Experience",
+          "lines": [
+            {
+              "id": "intern-endpoints",
+              "text": "Built six REST endpoints for the order service with Python and FastAPI, including pagination and filtering."
+            },
+            {
+              "id": "intern-schemas",
+              "text": "Designed PostgreSQL schemas and migrations for returns and refunds, reviewed by the team lead."
+            },
+            {
+              "id": "intern-coverage",
+              "text": "Raised the service's pytest coverage from 61% to 78% by testing edge cases in the pricing logic."
+            }
+          ]
+        },
+        {
+          "title": "Projects",
+          "lines": [
+            {
+              "id": "inventory-backend",
+              "text": "FastAPI backend with SQLAlchemy and PostgreSQL, React frontend for a small shop's stock and orders."
+            },
+            {
+              "id": "inventory-compose",
+              "text": "Containerised with Docker Compose so the whole app starts with one command; CI runs the tests on every push."
+            }
+          ]
+        }
+      ]
+    },
+    "report": {
+      "title": "What else is in the report",
+      "lead": "The same sample, continued: where the score comes from, what to fix in your CV and what an interviewer may ask.",
+      "score": {
+        "value": 71,
+        "title": "The score comes from a formula",
+        "body": "Each requirement counts as matched (1), partial (0.5) or missing (0); must-have requirements weigh twice as much as nice-to-have ones. The AI only labels the requirements; code computes the score.",
+        "sum": "In this sample, 5 of 7 weight points are earned: 2 + 2 + 1 + 0 = 5, and 5 / 7 = 71%.",
+        "barNote": "Wide parts are must-have requirements."
+      },
+      "fix": {
+        "title": "Add your deployment experience to Projects",
+        "body": "If you deployed Inventory Tracker to a server or the cloud, add one line that says where and how."
+      },
+      "question": {
+        "text": "How did you handle the dependencies between services when you ran Inventory Tracker with Docker Compose?",
+        "why": "It opens the partly covered deployment requirement for discussion."
+      }
+    },
+    "cvMaker": {
+      "title": "Rewrite your CV for the same posting",
+      "body": "The CV Maker turns a saved CV into an editable document. After an analysis it can write a CV for the same posting; every line the AI added or embellished stays marked, so you know what to be ready to talk about.",
+      "points": [
+        "Classic, Modern and Standard templates",
+        "A live preview while you write, a PDF when you are done",
+        "Lines the AI wrote are marked separately"
+      ],
+      "imageAlt": "One-page CV of the fictional Deniz Aydın in the Modern template"
+    },
+    "close": {
+      "title": "Your first report is a few minutes away.",
+      "body": "The account is free. All you need is your CV and a posting."
+    },
+    "footer": {
+      "tagline": "Compare your CV with a job posting, evidence first.",
+      "source": "Source code on GitHub"
+    }
   },
   "result": {
     "sampleNotice": "Sample analysis with a fictional CV and job posting.",
@@ -224,10 +378,8 @@
     "empty": {
       "title": "No analyses yet",
       "body": "Add your CV and a job posting to see which requirements your CV supports and what to change before you apply.",
-      "tryPrompt": "Want to see it work first?",
-      "tryLink": "Try it with the sample CV and posting",
-      "samplePrompt": "Prefer to read a finished one?",
-      "sampleLink": "Open the sample analysis"
+      "tryPrompt": "No posting at hand?",
+      "tryLink": "Try it with the sample CV and posting"
     }
   },
   "newAnalysis": {

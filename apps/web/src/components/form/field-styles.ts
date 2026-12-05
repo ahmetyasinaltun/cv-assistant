@@ -16,6 +16,10 @@ export const hintClass = "mt-1.5 text-[14px] text-mute";
 export const inlineLinkClass =
   "rounded-[3px] font-medium text-accent-hover underline decoration-accent/35 underline-offset-[3px] transition-[color,text-decoration-color] duration-150 hover:text-ink hover:decoration-ink";
 
+/** A link on the teal brand band: Band Soft with a faint white underline that turns white on hover. */
+export const onBrandLinkClass =
+  "rounded-[3px] text-on-brand-soft underline decoration-white/30 underline-offset-[3px] transition-colors duration-150 hover:text-on-brand hover:decoration-white/70";
+
 /**
  * Secondary actions are text links: 14px teal with a light underline.
  * An invisible ::after extends the hit area to about 42px tall without moving the layout.

@@ -8,7 +8,6 @@ import { LOCALE_COOKIE, locales, type Locale } from "./i18n/config";
 import { negotiateLocale } from "./i18n/negotiate";
 import { SESSION_COOKIE, isPrivatePath } from "./lib/auth/session-rules";
 
-const SAMPLE_PATH = "/analyses/sample";
 const HISTORY_PATH = "/analyses";
 
 function redirectTo(request: NextRequest, pathname: string, search = "") {
@@ -21,7 +20,8 @@ function redirectTo(request: NextRequest, pathname: string, search = "") {
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = request.cookies.has(SESSION_COOKIE);
-  const home = hasSession ? HISTORY_PATH : SAMPLE_PATH;
+  // Signed in, home is the analyses list; signed out, it is the introduction page at the locale root.
+  const home = hasSession ? HISTORY_PATH : "";
   const locale = locales.find(
     (candidate) => pathname === `/${candidate}` || pathname.startsWith(`/${candidate}/`),
   );
@@ -35,7 +35,7 @@ export function proxy(request: NextRequest) {
   }
 
   const path = pathname.slice(locale.length + 1);
-  if (path === "" || path === "/") return redirectTo(request, `/${locale}${home}`);
+  if ((path === "" || path === "/") && hasSession) return redirectTo(request, `/${locale}${home}`);
   if (isPrivatePath(path) && !hasSession) {
     return redirectTo(request, `/${locale}/sign-in`, `?next=${encodeURIComponent(pathname + search)}`);
   }

@@ -7,7 +7,7 @@ import { Suspense } from "react";
 
 import { BandPage } from "@/components/BandPage";
 import { onBrandPrimaryButtonClass } from "@/components/button-styles";
-import { inlineLinkClass, textActionClass } from "@/components/form/field-styles";
+import { textActionClass } from "@/components/form/field-styles";
 import { RefreshWhileRunning } from "@/components/RefreshWhileRunning";
 import { AnalysisHistoryList, AnalysisHistorySkeleton } from "@/features/analyses-history/AnalysisHistoryList";
 import { isInProgress } from "@/features/analyses-history/history-model";
@@ -32,16 +32,10 @@ async function AnalysesContent() {
           {labels.empty.title}
         </h2>
         <p className="mt-2 max-w-[60ch] text-ink-soft">{labels.empty.body}</p>
-        <p className="mt-4 text-ink-soft">
-          {labels.empty.tryPrompt}{" "}
-          <Link href={`/${locale}/analyses/new?sample=1`} className={inlineLinkClass}>
-            {labels.empty.tryLink}
-          </Link>
-        </p>
         <p className="mt-5 text-[14px] text-mute">
-          {labels.empty.samplePrompt}{" "}
-          <Link href={`/${locale}/analyses/sample`} className={textActionClass}>
-            {labels.empty.sampleLink}
+          {labels.empty.tryPrompt}{" "}
+          <Link href={`/${locale}/analyses/new?sample=1`} className={textActionClass}>
+            {labels.empty.tryLink}
           </Link>
         </p>
       </section>

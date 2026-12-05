@@ -16,7 +16,8 @@ async function SampleAnalysisContent({ searchParams }: PageProps<"/[lang]/analys
 
   return (
     <SampleAnalysis
-      preview={parseSamplePreview(query.preview)}
+      // The state previews are a development aid; the public page always shows the finished sample.
+      preview={process.env.NODE_ENV === "development" ? parseSamplePreview(query.preview) : null}
       labels={dictionary.result}
       locale={locale}
       createdAtLabel={createdAtLabel}

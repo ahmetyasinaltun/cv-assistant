@@ -3,6 +3,7 @@
     "title": "CV Assistant",
     "description": "CV’nin bir iş ilanına ne kadar uyduğunu, her kararın dayandığı kanıtla birlikte gör.",
     "titles": {
+      "home": "CV'ni bir iş ilanıyla karşılaştır",
       "signIn": "Giriş yap",
       "register": "Hesap oluştur",
       "analyses": "Analizler",
@@ -21,7 +22,6 @@
     "menu": "Menü",
     "nav": {
       "analyses": "CV–İlan Uyumu",
-      "sample": "Örnek analiz",
       "cvs": "CV Oluşturucu"
     },
     "language": "Dil",
@@ -38,7 +38,161 @@
   "notFound": {
     "title": "Bu sayfa henüz yok",
     "body": "Bağlantı hatalı olabilir ya da uygulamanın bu bölümü henüz yapılmadı.",
-    "back": "Örnek analizi aç"
+    "back": "Ana sayfaya dön"
+  },
+  "landing": {
+    "title": [
+      "CV'n bu ilana uyuyor mu?",
+      "Kanıtıyla gör."
+    ],
+    "lead": "İlanın şartlarını tek tek çıkarır, her biri için CV'nde hangi satırın yettiğini gösterir ve başvurmadan önce neyi düzeltmen gerektiğini söyler.",
+    "start": "Ücretsiz başla",
+    "sampleLink": "Tam bir örnek raporu incele",
+    "stepsLabel": "Nasıl çalışır",
+    "steps": [
+      {
+        "title": "CV'ni ekle",
+        "body": "PDF, Word ya da yapıştırılmış metin."
+      },
+      {
+        "title": "İlanı ver",
+        "body": "Metnini yapıştır ya da linkini gir."
+      },
+      {
+        "title": "Raporu oku",
+        "body": "Şart şart kanıt, düzeltmeler ve mülakat soruları."
+      }
+    ],
+    "demo": {
+      "label": "Örnek",
+      "context": "Backend Yazılım Stajyeri · kurgusal ilan ve CV",
+      "hint": "Bir şart seç, CV'deki kanıtı gör.",
+      "requirementsTitle": "İlanın şartları",
+      "cvTitle": "Deniz Aydın — CV",
+      "cvMeta": "CV'den 5 satır, kısaltılmış",
+      "requirements": [
+        {
+          "id": "rest-api",
+          "importance": "must_have",
+          "status": "matched",
+          "text": "Python ile REST API geliştirme",
+          "note": "Stajda Python ve FastAPI ile yazılmış altı uç nokta bu şartı doğrudan karşılıyor.",
+          "evidence": [
+            {
+              "line": "intern-endpoints",
+              "quote": "Python ve FastAPI ile sayfalama ve filtreleme içeren altı REST uç noktası geliştirdim"
+            }
+          ]
+        },
+        {
+          "id": "testing",
+          "importance": "must_have",
+          "status": "matched",
+          "text": "Otomatik test yazma",
+          "note": "Test kapsamını ölçülebilir biçimde artırdığı ve testleri CI'da çalıştırdığı yazıyor.",
+          "evidence": [
+            {
+              "line": "intern-coverage",
+              "quote": "pytest kapsamını %61'den %78'e çıkardım"
+            },
+            {
+              "line": "inventory-compose",
+              "quote": "CI her push'ta testleri çalıştırıyor"
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "importance": "must_have",
+          "status": "partial",
+          "text": "Konteyner ve CI ile dağıtım",
+          "note": "Docker Compose ve CI kullanılmış, ama uygulamanın bir sunucuya ya da buluta kurulduğu anlatılmıyor.",
+          "evidence": [
+            {
+              "line": "inventory-compose",
+              "quote": "Docker Compose ile tüm uygulama tek komutla ayağa kalkıyor"
+            }
+          ]
+        },
+        {
+          "id": "queue",
+          "importance": "nice_to_have",
+          "status": "missing",
+          "text": "Mesaj kuyruğu deneyimi (Kafka ya da RabbitMQ)",
+          "note": "CV'de bir mesaj kuyruğundan söz eden satır yok.",
+          "evidence": []
+        }
+      ],
+      "sections": [
+        {
+          "title": "Deneyim",
+          "lines": [
+            {
+              "id": "intern-endpoints",
+              "text": "Sipariş servisi için Python ve FastAPI ile sayfalama ve filtreleme içeren altı REST uç noktası geliştirdim."
+            },
+            {
+              "id": "intern-schemas",
+              "text": "İade ve geri ödeme için PostgreSQL şemalarını ve migration'ları tasarladım; ekip lideri inceledi."
+            },
+            {
+              "id": "intern-coverage",
+              "text": "Fiyat hesaplama mantığındaki uç durumları test ederek servisin pytest kapsamını %61'den %78'e çıkardım."
+            }
+          ]
+        },
+        {
+          "title": "Projeler",
+          "lines": [
+            {
+              "id": "inventory-backend",
+              "text": "Küçük bir mağazanın stok ve siparişleri için SQLAlchemy ve PostgreSQL kullanan FastAPI backend, React arayüz."
+            },
+            {
+              "id": "inventory-compose",
+              "text": "Docker Compose ile tüm uygulama tek komutla ayağa kalkıyor; CI her push'ta testleri çalıştırıyor."
+            }
+          ]
+        }
+      ]
+    },
+    "report": {
+      "title": "Raporda başka neler var",
+      "lead": "Aynı örnekten devam: puanın nereden geldiği, CV'nde neyi düzelteceğin ve mülakatta ne sorulabileceği.",
+      "score": {
+        "value": 71,
+        "title": "Puan bir formülle hesaplanır",
+        "body": "Her şart karşılandı (1), kısmen (0,5) ya da eksik (0) sayılır; zorunlu şartlar, tercih sebebi olanların iki katı ağırlık taşır. Yapay zekâ yalnızca şartları etiketler, puanı kod hesaplar.",
+        "sum": "Bu örnekte 7 ağırlıktan 5'i kazanıldı: 2 + 2 + 1 + 0 = 5, ve 5 / 7 = %71.",
+        "barNote": "Geniş parçalar zorunlu şartlar."
+      },
+      "fix": {
+        "title": "Dağıtım deneyimini Projeler bölümüne yaz",
+        "body": "Inventory Tracker'ı bir sunucuya ya da buluta kurduysan bunu tek satırla ekle: hangi ortam, nasıl kurdun."
+      },
+      "question": {
+        "text": "Inventory Tracker'ı Docker Compose ile ayağa kaldırırken servisler arasındaki bağımlılıkları nasıl yönettin?",
+        "why": "Kısmen karşılanan dağıtım şartını konuşmaya açar."
+      }
+    },
+    "cvMaker": {
+      "title": "Aynı ilan için CV'ni yeniden yaz",
+      "body": "CV Oluşturucu kayıtlı CV'ni düzenlenebilir bir belgeye çevirir. Bir analizden sonra aynı ilan için CV yazdırabilirsin; yapay zekânın eklediği ya da süslediği her satır işaretli kalır, böylece mülakatta neyi anlatman gerektiğini bilirsin.",
+      "points": [
+        "Klasik, Modern ve Standart şablonlar",
+        "Yazarken canlı önizleme, hazır olunca PDF",
+        "Yapay zekânın yazdığı satırlar ayrıca işaretli"
+      ],
+      "imageAlt": "Kurgusal Deniz Aydın'ın Modern şablonla hazırlanmış tek sayfalık CV'si"
+    },
+    "close": {
+      "title": "İlk raporun birkaç dakika uzaklıkta.",
+      "body": "Hesap ücretsiz. CV'ni ve bir ilanı eklemen yeterli."
+    },
+    "footer": {
+      "tagline": "CV'ni bir iş ilanıyla, kanıtına bakarak karşılaştır.",
+      "source": "Kaynak kodu GitHub'da"
+    }
   },
   "result": {
     "sampleNotice": "Kurgusal bir CV ve iş ilanıyla hazırlanmış örnek analiz.",
@@ -224,10 +378,8 @@
     "empty": {
       "title": "Henüz analiz yok",
       "body": "CV’ni ve bir iş ilanını ekle; CV’nin hangi gereksinimleri karşıladığını ve başvurmadan önce neyi değiştirmen gerektiğini gör.",
-      "tryPrompt": "Önce nasıl çalıştığını görmek ister misin?",
-      "tryLink": "Örnek CV ve ilanla dene",
-      "samplePrompt": "Önce hazır bir sonucu okumak mı istersin?",
-      "sampleLink": "Örnek analizi aç"
+      "tryPrompt": "Elinde bir ilan yok mu?",
+      "tryLink": "Örnek CV ve ilanla dene"
     }
   },
   "newAnalysis": {

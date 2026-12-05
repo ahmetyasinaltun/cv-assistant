@@ -30,15 +30,15 @@ async function userOrNull(): Promise<User | null> {
   }
 }
 
+/** The two tools, for signed-in users only: a visitor has nothing to open yet, so the bar offers sign-up instead. */
 export async function SessionNav({ locale, labels }: SessionPartProps) {
   const user = await userOrNull();
-  const items = user
-    ? [
-        { href: "/analyses", excludes: ["/analyses/sample"], label: labels.nav.analyses },
-        { href: "/cvs", label: labels.nav.cvs },
-      ]
-    : [{ href: "/analyses/sample", label: labels.nav.sample }];
+  if (!user) return null;
 
+  const items = [
+    { href: "/analyses", excludes: ["/analyses/sample"], label: labels.nav.analyses },
+    { href: "/cvs", label: labels.nav.cvs },
+  ];
   return <MainNav locale={locale} label={labels.navLabel} items={items} />;
 }
 
