@@ -1,5 +1,5 @@
 // One analysis: loads it, polls while it runs (paused in the background), and shows the running panel, the failure
-// with the right next step, or the finished result. Pull down to refresh.
+// with the right next step, or the finished result. Pull down to refresh. The app bar's menu deletes it.
 
 import 'package:flutter/material.dart';
 
@@ -7,12 +7,16 @@ import '../../app_scope.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/models.dart';
 import '../../core/polling.dart';
+import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/paper.dart';
 import '../new_analysis/new_analysis_screen.dart';
 import 'labels.dart';
 import 'result_view.dart';
 import 'status_panel.dart';
+
+/// The app bar menu's choices. A menu item needs a value: one without it never reports its selection.
+enum _AnalysisAction { delete }
 
 class AnalysisScreen extends StatefulWidget {
   const AnalysisScreen({super.key, required this.analysisId});
@@ -28,6 +32,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   AnalysisDetail? _detail;
   bool _loadFailed = false;
   bool _starting = false;
+  bool _deleting = false;
   bool _started = false;
 
   @override
@@ -78,6 +83,44 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     }
   }
 
+  /// Asks first, in a dialog: deleting cannot be undone. Back on the list, a short note confirms it.
+  Future<void> _delete(AnalysisSummary summary) async {
+    final text = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(text.analysisDeleteTitle),
+        content: Text(text.analysisDeleteBody(summary.jobTitle)),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(text.cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Tokens.marker),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(text.analysisDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _deleting = true);
+    try {
+      await AppScope.call(context, (api) => api.deleteAnalysis(widget.analysisId));
+      navigator.pop();
+      messenger.showSnackBar(SnackBar(content: Text(text.analysisDeleted)));
+    } on ApiException catch (error) {
+      if (!mounted || error.isUnauthorized) return;
+      // Already gone (deleted on another device): leaving the screen is what the user asked for.
+      if (error.statusCode == 404) {
+        navigator.pop();
+        return;
+      }
+      setState(() => _deleting = false);
+      messenger.showSnackBar(SnackBar(content: Text(text.analysisDeleteFailed)));
+    }
+  }
+
   Future<List<InterviewQuestion>> _generateQuestions() =>
       AppScope.call(context, (api) => api.generateInterviewQuestions(widget.analysisId));
 
@@ -85,7 +128,21 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   Widget build(BuildContext context) {
     final text = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(text.analysisTitle)),
+      appBar: AppBar(
+        title: Text(text.analysisTitle),
+        actions: [
+          if (_detail case final detail?)
+            PopupMenuButton<_AnalysisAction>(
+              tooltip: text.moreOptions,
+              enabled: !_deleting,
+              icon: const Icon(Icons.more_vert, color: Tokens.onBrand),
+              onSelected: (_) => _delete(detail.summary),
+              itemBuilder: (context) => [
+                PopupMenuItem(value: _AnalysisAction.delete, child: Text(text.analysisDelete)),
+              ],
+            ),
+        ],
+      ),
       body: SafeArea(
         top: false,
         child: RefreshIndicator(

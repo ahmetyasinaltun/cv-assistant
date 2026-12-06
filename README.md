@@ -36,7 +36,7 @@ Instead of an unexplained "87% fit", every judgement points at the CV lines it r
 7. A result can be printed or saved as PDF from the web: a plain document with the score, the fixes and, for every requirement, the reason and the CV lines it relied on.
 8. **CV Maker** (web): a saved CV is copied into an editable CV, or a new one starts from a blank page. Three print templates (Classic, Modern, Standard) render to PDF on the server, with a live preview beside the form.
 9. **A CV for a posting:** from a result, the AI writes a version of the CV for that posting, in the posting's language. Every line it wrote or changed stays marked in the editor, and the analysis score does not change.
-10. **Your data, your call** (web): delete an analysis from the list (its posting goes too unless another analysis uses it), or delete the whole account with everything it owns after typing the password again.
+10. **Your data, your call:** delete an analysis (from the list on the web, from the analysis screen's menu on Android; its posting goes too unless another analysis uses it), or delete the whole account with everything it owns after typing the password again.
 
 AI-written text follows the interface language (English or Turkish); requirement wording and CV quotes stay in their source language. Both clients use the same API, and the account remembers the language across devices.
 

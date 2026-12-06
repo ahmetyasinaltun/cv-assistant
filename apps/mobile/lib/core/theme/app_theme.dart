@@ -139,6 +139,14 @@ ThemeData buildAppTheme() {
       behavior: SnackBarBehavior.floating,
       shape: const RoundedRectangleBorder(borderRadius: controlRadius),
     ),
+    // Dialogs sit on white like cards. Their titles must not inherit headlineSmall, which is white for the brand band.
+    dialogTheme: DialogThemeData(
+      backgroundColor: Tokens.paper,
+      surfaceTintColor: Colors.transparent,
+      titleTextStyle: AppText.title,
+      contentTextStyle: AppText.body.copyWith(color: Tokens.inkSoft),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+    ),
     popupMenuTheme: PopupMenuThemeData(
       color: Tokens.paper,
       surfaceTintColor: Colors.transparent,

@@ -116,4 +116,35 @@ void main() {
     expect(session.status, SessionStatus.signedOut);
     expect(tokens.token, isNull);
   });
+
+  test('deleting the account sends the password, then forgets the token and signs out', () async {
+    final fake = FakeApi()
+      ..on('GET /me', 200, userJson())
+      ..on('DELETE /me', 204);
+    final tokens = MemoryTokenStore('token-1');
+    final session = controller(fake, tokens);
+    await session.restore();
+
+    await session.deleteAccount('secret-password');
+
+    final request = fake.requests.last;
+    expect('${request.method} ${request.url.path}', 'DELETE /me');
+    expect(jsonDecode(request.body), {'password': 'secret-password'});
+    expect(session.status, SessionStatus.signedOut);
+    expect(tokens.token, isNull);
+  });
+
+  test('a wrong password keeps the account signed in', () async {
+    final fake = FakeApi()
+      ..on('GET /me', 200, userJson())
+      ..on('DELETE /me', 403, FakeApi.error('wrong_password'));
+    final tokens = MemoryTokenStore('token-1');
+    final session = controller(fake, tokens);
+    await session.restore();
+
+    await expectLater(session.deleteAccount('guess'), throwsA(isA<ApiException>()));
+
+    expect(session.status, SessionStatus.signedIn);
+    expect(tokens.token, 'token-1');
+  });
 }

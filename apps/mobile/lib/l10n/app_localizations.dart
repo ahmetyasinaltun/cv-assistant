@@ -1375,6 +1375,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The service has used today\'s AI budget. Try again tomorrow.'**
   String get questionsDailyBudget;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// No description provided for @analysisDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete analysis'**
+  String get analysisDelete;
+
+  /// No description provided for @analysisDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this analysis?'**
+  String get analysisDeleteTitle;
+
+  /// No description provided for @analysisDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The “{title}” analysis is deleted for good. Your saved CV and any CV written for this posting stay.'**
+  String analysisDeleteBody(String title);
+
+  /// No description provided for @analysisDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get analysisDeleteConfirm;
+
+  /// No description provided for @analysisDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis deleted.'**
+  String get analysisDeleted;
+
+  /// No description provided for @analysisDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis could not be deleted. Try again.'**
+  String get analysisDeleteFailed;
+
+  /// No description provided for @accountDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account details'**
+  String get accountDetailsTitle;
+
+  /// No description provided for @accountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get accountName;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @accountVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get accountVerified;
+
+  /// No description provided for @accountNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get accountNotVerified;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and everything linked to it are deleted for good: your saved CVs, postings, analyses and the documents in the CV Maker. This cannot be undone.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeletePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password, to confirm'**
+  String get accountDeletePassword;
+
+  /// No description provided for @accountDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get accountDeleteButton;
+
+  /// No description provided for @accountDeleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get accountDeleting;
+
+  /// No description provided for @accountDeletePasswordMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm.'**
+  String get accountDeletePasswordMissing;
+
+  /// No description provided for @accountDeleteWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is not correct.'**
+  String get accountDeleteWrongPassword;
+
+  /// No description provided for @accountDeleteTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong attempts. Wait 15 minutes and try again.'**
+  String get accountDeleteTooManyAttempts;
+
+  /// No description provided for @accountDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The account could not be deleted. Try again.'**
+  String get accountDeleteFailed;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and all the data linked to it are deleted.'**
+  String get accountDeleted;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

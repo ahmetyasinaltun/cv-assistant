@@ -35,6 +35,9 @@ class CareerApi {
   Future<User> confirmEmail(String code) async =>
       User.fromJson(await _client.post('/me/email-verification/confirm', json: {'code': code}));
 
+  /// Deletes the signed-in account with everything it owns; the API asks for the password again.
+  Future<void> deleteAccount(String password) => _client.delete('/me', json: {'password': password});
+
   Future<User> updatePreferredLanguage(String language) async =>
       User.fromJson(await _client.patch('/me', json: {'preferred_language': language}));
 
@@ -72,6 +75,9 @@ class CareerApi {
 
   Future<AnalysisDetail> getAnalysis(String analysisId) async =>
       AnalysisDetail.fromJson(await _client.get('/analyses/${_segment(analysisId)}'));
+
+  /// Also deletes the analysis's posting when no other analysis uses it; the saved CV stays.
+  Future<void> deleteAnalysis(String analysisId) => _client.delete('/analyses/${_segment(analysisId)}');
 
   /// [outputLanguage] is the app language, so AI text matches what the user is reading.
   Future<AnalysisSummary> createAnalysis(String resumeId, String jobDescriptionId, String outputLanguage) async =>

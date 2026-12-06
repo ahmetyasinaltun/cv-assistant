@@ -1,5 +1,6 @@
 // Widget tests for the main flows against a scripted fake API: start-up retry, the account language, sign-in errors,
-// the analyses list states, the sample result (fixes first, CV sheet with highlighted words) and form validation.
+// the analyses list states, the sample result (fixes first, CV sheet with highlighted words), form validation, and
+// deleting an analysis or the account.
 
 import 'package:cv_assistant/app.dart';
 import 'package:cv_assistant/core/session/session_controller.dart';
@@ -303,6 +304,91 @@ void main() {
     await tester.tap(find.widgetWithText(OutlinedButton, 'Send a new code'));
     await tester.pumpAndSettle();
     expect(find.textContaining('A new code is on its way'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('an analysis is deleted from its menu only after confirming, then the list shows without it', (
+    tester,
+  ) async {
+    final fake = FakeApi()
+      ..on('GET /me', 200, userJson())
+      ..on('GET /analyses', 200, [summaryJson('1', 'failed')])
+      ..on('GET /analyses/1', 200, {
+        ...summaryJson('1', 'failed'),
+        'result': null,
+        'interview_questions': null,
+        'error_code': 'ai_provider_error',
+        'error_message': 'Provider down',
+      })
+      ..on('DELETE /analyses/1', 204);
+    await pumpApp(tester, fake, token: 'token-1');
+    await tester.tap(find.textContaining('Job 1'));
+    await tester.pumpAndSettle();
+
+    // Cancelling the dialog deletes nothing.
+    await tester.tap(find.byTooltip('More options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete analysis'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete this analysis?'), findsOneWidget);
+    expect(find.textContaining('“Job 1”'), findsOneWidget);
+    // The title is dark on the white dialog, not the brand band's white headline style.
+    final title = tester.widget<RichText>(
+      find.descendant(of: find.text('Delete this analysis?'), matching: find.byType(RichText)),
+    );
+    expect(title.text.style?.color, Tokens.ink);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(fake.requests.where((request) => request.method == 'DELETE'), isEmpty);
+
+    fake.on('GET /analyses', 200, <Object>[]);
+    await tester.tap(find.byTooltip('More options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete analysis'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(fake.requests.where((request) => request.method == 'DELETE').single.url.path, '/analyses/1');
+    expect(find.text('Analysis deleted.'), findsOneWidget);
+    expect(find.text('No analyses yet'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('the account is deleted from the account screen once the password is right', (tester) async {
+    final fake = FakeApi()
+      ..on('GET /me', 200, userJson())
+      ..on('GET /analyses', 200, <Object>[])
+      ..on('DELETE /me', 403, FakeApi.error('wrong_password'));
+    await pumpApp(tester, fake, token: 'token-1');
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Account').last);
+    await tester.pumpAndSettle();
+    expect(find.text('ayse@example.com'), findsOneWidget);
+    expect(find.text('Verified'), findsOneWidget);
+
+    // An empty password is named before any request.
+    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Delete my account'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete my account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your password to confirm.'), findsOneWidget);
+    expect(fake.requests.where((request) => request.method == 'DELETE'), isEmpty);
+
+    await tester.enterText(find.byType(TextField), 'not-my-password');
+    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Delete my account'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete my account'));
+    await tester.pumpAndSettle();
+    expect(find.text('That password is not correct.'), findsOneWidget);
+
+    fake.on('DELETE /me', 204);
+    await tester.enterText(find.byType(TextField), 'correct-password');
+    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Delete my account'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete my account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your account and all the data linked to it are deleted.'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Sign in'), findsOneWidget);
     await unmount(tester);
   });
 }

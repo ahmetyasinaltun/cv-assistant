@@ -44,7 +44,7 @@ class ApiClient {
 
   Future<dynamic> patch(String path, {Object? json}) => _send('PATCH', path, json: json);
 
-  Future<dynamic> delete(String path) => _send('DELETE', path);
+  Future<dynamic> delete(String path, {Object? json}) => _send('DELETE', path, json: json);
 
   /// Multipart upload, used for PDF and Word CVs.
   Future<dynamic> upload(

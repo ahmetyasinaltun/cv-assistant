@@ -1,8 +1,10 @@
 // Unit tests for the pure presentation rules ported from the web client: form validation and API error mapping,
-// the default CV, result grouping and quote highlighting, auth errors, and Turkish-aware label caps.
+// the default CV, result grouping and quote highlighting, auth and account deletion errors, and Turkish-aware label
+// caps.
 
 import 'package:cv_assistant/core/api/api_client.dart';
 import 'package:cv_assistant/core/api/models.dart';
+import 'package:cv_assistant/features/account/account_errors.dart';
 import 'package:cv_assistant/features/analysis/result_view_model.dart';
 import 'package:cv_assistant/features/auth/auth_errors.dart';
 import 'package:cv_assistant/features/new_analysis/new_analysis_model.dart';
@@ -144,6 +146,19 @@ void main() {
       final sorted = sortSuggestionsByPriority([fix(Priority.low), fix(Priority.high), fix(Priority.medium)]);
       expect(sorted.map((s) => s.priority), [Priority.high, Priority.medium, Priority.low]);
     });
+  });
+
+  test('account deletion failures map to the field or the form', () {
+    expect(deleteAccountProblemFor(const ApiException(403, 'wrong_password', '')), DeleteAccountProblem.wrongPassword);
+    expect(deleteAccountProblemFor(const ApiException(429, 'rate_limited', '')), DeleteAccountProblem.tooManyAttempts);
+    expect(
+      deleteAccountProblemFor(const ApiException(ApiException.networkStatus, 'timeout', '')),
+      DeleteAccountProblem.unavailable,
+    );
+    expect(deleteAccountProblemFor(const ApiException(422, 'validation_error', '')), DeleteAccountProblem.generic);
+    expect(isPasswordProblem(DeleteAccountProblem.wrongPassword), isTrue);
+    expect(isPasswordProblem(DeleteAccountProblem.passwordMissing), isTrue);
+    expect(isPasswordProblem(DeleteAccountProblem.tooManyAttempts), isFalse);
   });
 
   test('auth failures map to what the form says', () {

@@ -1,4 +1,5 @@
-// The top app bar's account menu: the two languages, and for a signed-in user their name and sign-out.
+// The top app bar's account menu: the two languages, and for a signed-in user their name, the account screen
+// and sign-out.
 // A signed-in language change is saved on the account (SessionController.changeLanguage).
 
 import 'package:flutter/material.dart';
@@ -8,9 +9,10 @@ import '../core/api/api_client.dart';
 import '../core/session/session_controller.dart';
 import '../core/theme/app_text.dart';
 import '../core/theme/tokens.dart';
+import '../features/account/account_screen.dart';
 import '../l10n/app_localizations.dart';
 
-enum _MenuChoice { english, turkish, signOut }
+enum _MenuChoice { english, turkish, account, signOut }
 
 class AccountMenu extends StatelessWidget {
   const AccountMenu({super.key});
@@ -34,6 +36,7 @@ class AccountMenu extends StatelessWidget {
         _languageItem(_MenuChoice.english, 'en', text.languageEnglish, session.language),
         _languageItem(_MenuChoice.turkish, 'tr', text.languageTurkish, session.language),
         if (signedIn) const PopupMenuDivider(),
+        if (signedIn) PopupMenuItem(value: _MenuChoice.account, child: Text(text.account)),
         if (signedIn) PopupMenuItem(value: _MenuChoice.signOut, child: Text(text.signOut)),
       ],
     );
@@ -66,6 +69,8 @@ class AccountMenu extends StatelessWidget {
           await session.changeLanguage('en');
         case _MenuChoice.turkish:
           await session.changeLanguage('tr');
+        case _MenuChoice.account:
+          await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AccountScreen()));
         case _MenuChoice.signOut:
           await session.signOut();
       }

@@ -83,6 +83,13 @@ class SessionController extends ChangeNotifier {
     _becomeSignedOut();
   }
 
+  /// Deletes the account and all its data on the server, then forgets the token. A wrong password or a failure
+  /// is rethrown for the screen to show; the session then stays as it was.
+  Future<void> deleteAccount(String password) async {
+    await _api.deleteAccount(password);
+    await signOut();
+  }
+
   /// Called when any API call answers 401: the stored token no longer works, so the user signs in again.
   Future<void> expire() async {
     if (_status != SessionStatus.signedIn) return;

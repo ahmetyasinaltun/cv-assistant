@@ -138,6 +138,8 @@ class LabeledField extends StatelessWidget {
           autofillHints: autofillHints,
           onChanged: onChanged,
           onSubmitted: onSubmitted,
+          // With an error, the field scrolls far enough above the keyboard to keep its message (below it) in view.
+          scrollPadding: EdgeInsets.fromLTRB(20, 20, 20, error == null ? 20 : 80),
           decoration: InputDecoration(
             hintText: placeholder,
             // A non-null errorText turns the edge red; the message itself is the FieldError below.

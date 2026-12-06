@@ -721,4 +721,73 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get questionsDailyBudget => 'Hizmet bugünkü yapay zekâ kullanım sınırını doldurdu. Yarın tekrar dene.';
+
+  @override
+  String get moreOptions => 'Diğer seçenekler';
+
+  @override
+  String get analysisDelete => 'Analizi sil';
+
+  @override
+  String get analysisDeleteTitle => 'Analiz silinsin mi?';
+
+  @override
+  String analysisDeleteBody(String title) {
+    return '«$title» analizi kalıcı olarak silinir. Kayıtlı CV’n ve bu ilan için yazılmış CV’ler silinmez.';
+  }
+
+  @override
+  String get analysisDeleteConfirm => 'Sil';
+
+  @override
+  String get analysisDeleted => 'Analiz silindi.';
+
+  @override
+  String get analysisDeleteFailed => 'Analiz silinemedi. Tekrar dene.';
+
+  @override
+  String get accountDetailsTitle => 'Hesap bilgileri';
+
+  @override
+  String get accountName => 'Ad soyad';
+
+  @override
+  String get accountEmail => 'E-posta';
+
+  @override
+  String get accountVerified => 'Doğrulandı';
+
+  @override
+  String get accountNotVerified => 'Doğrulanmadı';
+
+  @override
+  String get accountDeleteTitle => 'Hesabı sil';
+
+  @override
+  String get accountDeleteBody =>
+      'Hesabın ve ona bağlı her şey kalıcı olarak silinir: kayıtlı CV’lerin, ilanlar, analizler ve CV Oluşturucu’daki belgeler. Bu geri alınamaz.';
+
+  @override
+  String get accountDeletePassword => 'Onaylamak için şifren';
+
+  @override
+  String get accountDeleteButton => 'Hesabımı sil';
+
+  @override
+  String get accountDeleting => 'Siliniyor…';
+
+  @override
+  String get accountDeletePasswordMissing => 'Onaylamak için şifreni gir.';
+
+  @override
+  String get accountDeleteWrongPassword => 'Şifre doğru değil.';
+
+  @override
+  String get accountDeleteTooManyAttempts => 'Çok fazla hatalı deneme yapıldı. 15 dakika bekleyip tekrar dene.';
+
+  @override
+  String get accountDeleteFailed => 'Hesap silinemedi. Tekrar dene.';
+
+  @override
+  String get accountDeleted => 'Hesabın ve ona bağlı bütün veriler silindi.';
 }

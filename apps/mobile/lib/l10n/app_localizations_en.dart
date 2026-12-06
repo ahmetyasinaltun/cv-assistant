@@ -735,4 +735,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questionsDailyBudget => 'The service has used today\'s AI budget. Try again tomorrow.';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get analysisDelete => 'Delete analysis';
+
+  @override
+  String get analysisDeleteTitle => 'Delete this analysis?';
+
+  @override
+  String analysisDeleteBody(String title) {
+    return 'The “$title” analysis is deleted for good. Your saved CV and any CV written for this posting stay.';
+  }
+
+  @override
+  String get analysisDeleteConfirm => 'Delete';
+
+  @override
+  String get analysisDeleted => 'Analysis deleted.';
+
+  @override
+  String get analysisDeleteFailed => 'The analysis could not be deleted. Try again.';
+
+  @override
+  String get accountDetailsTitle => 'Account details';
+
+  @override
+  String get accountName => 'Full name';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountVerified => 'Verified';
+
+  @override
+  String get accountNotVerified => 'Not verified';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account';
+
+  @override
+  String get accountDeleteBody =>
+      'Your account and everything linked to it are deleted for good: your saved CVs, postings, analyses and the documents in the CV Maker. This cannot be undone.';
+
+  @override
+  String get accountDeletePassword => 'Your password, to confirm';
+
+  @override
+  String get accountDeleteButton => 'Delete my account';
+
+  @override
+  String get accountDeleting => 'Deleting…';
+
+  @override
+  String get accountDeletePasswordMissing => 'Enter your password to confirm.';
+
+  @override
+  String get accountDeleteWrongPassword => 'That password is not correct.';
+
+  @override
+  String get accountDeleteTooManyAttempts => 'Too many wrong attempts. Wait 15 minutes and try again.';
+
+  @override
+  String get accountDeleteFailed => 'The account could not be deleted. Try again.';
+
+  @override
+  String get accountDeleted => 'Your account and all the data linked to it are deleted.';
 }
